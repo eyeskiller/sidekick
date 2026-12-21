@@ -1,6 +1,7 @@
-//! Chromium flags for every WebView2 window. All windows share one browser
-//! process, which requires identical arguments, so the main window and the
-//! sign-in windows all take them from `browser_args()`.
+//! Browser/webview tuning for every window.
+//!
+//! On Windows the windows are WebView2 (Chromium), which requires identical command-line arguments across the
+//! process, so the main window and the sign-in windows all take them from `browser_args()`.
 //!
 //! Without these, Chromium treats a window that is unfocused, covered or
 //! minimized as a background tab: compositing drops to ~12 fps, timers are
@@ -20,6 +21,8 @@
 //! On Linux the windows are WebKitGTK, which takes no browser arguments: the same choices are made with the environment
 //! variables WebKit and GStreamer read when the first window starts (`linux_env_for`), and acceleration off also sets each
 //! window's hardware acceleration policy (`configure_webview`).
+//!
+//! On macOS the windows are WKWebView; no Chromium/GTK browser arguments are used.
 //!
 //! With acceleration on, `WEBKIT_SKIA_GPU_PAINTING_THREADS=0` makes WebKit rasterise on the GPU from the web process's own
 //! thread instead of `SkiaGPUWorker` threads: one of those crashed the web process (SIGSEGV) while the page repainted during

@@ -1,7 +1,8 @@
 # Building from source
 
 Requirements: Node 24, pnpm 10+, Rust stable. On Windows the MSVC toolchain; WebView2 is already part of Windows 11. On Linux
-`webkit2gtk-4.1`, `libayatana-appindicator` (GTK3), `librsvg`, `openssl` and GStreamer with the good, bad and libav plugins.
+`webkit2gtk-4.1`, `libayatana-appindicator` (GTK3), `librsvg`, `openssl` and GStreamer with the good, bad and libav plugins. On macOS
+Xcode Command Line Tools (and a normal macOS SDK/WebKit runtime, included with macOS).
 
 ```sh
 git clone https://github.com/SideSystems/sidekick.git
