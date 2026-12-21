@@ -72,6 +72,13 @@ describe("liveHlsOptions", () => {
     expect(linux.nudgeMaxRetry).toBeGreaterThanOrEqual(10);
   });
 
+  it("uses conservative non-progressive buffering on macOS", () => {
+    const macos = liveHlsOptions(true, "macos");
+    expect(macos.progressive).toBe(false);
+    expect(macos.liveSyncDuration).toBe(9);
+    expect(macos.maxBufferLength).toBeGreaterThanOrEqual(20);
+  });
+
   it("keeps progressive low-latency appends unchanged on Windows", () => {
     const winLow = liveHlsOptions(true, "windows");
     expect(winLow.progressive).toBe(true);

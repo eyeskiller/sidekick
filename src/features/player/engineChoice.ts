@@ -19,12 +19,12 @@ export function chooseEngine(o: {
 }
 
 /**
- * How the latency reducer steers each engine. hls.js on Linux only skips (rate stays 1×): each `playbackRate` write is a flushing
- * GStreamer MSE seek. mpv changes its speed without a flush, so it catches up continuously like WebView2 does.
+ * How the latency reducer steers each engine. hls.js on Linux/macOS only skips (rate stays 1×): each `playbackRate` write is a flushing
+ * MSE seek in the platform media stack. mpv changes its speed without a flush, so it catches up continuously like WebView2 does.
  */
 export function reducerModeFor(kind: EngineKind, p: Platform = currentPlatform): ReducerMode {
   if (kind === "mpv") return "continuous";
-  return p === "linux" ? "seekOnly" : "continuous";
+  return p === "linux" || p === "macos" ? "seekOnly" : "continuous";
 }
 
 /** Only a `true` is kept: a window that starts hidden says false until it is first shown (no GL context before that). */

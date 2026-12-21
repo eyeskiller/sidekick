@@ -17,6 +17,7 @@ describe("reducerModeFor", () => {
   it("reducerModeFor maps engines to modes", () => {
     expect(reducerModeFor("mpv", "linux")).toBe("continuous");
     expect(reducerModeFor("hls", "linux")).toBe("seekOnly");
+    expect(reducerModeFor("hls", "macos")).toBe("seekOnly");
     expect(reducerModeFor("hls", "windows")).toBe("continuous");
     expect(reducerModeFor("hls", "other")).toBe("continuous");
   });

@@ -83,9 +83,11 @@ export function endToEndLatency(localNowMs: number, clockOffsetMs: number, playi
  * into GStreamer's appsrc, which causes missing keyframes (grey P-frames), audio dropouts, and stall loops. Keep
  * `liveMaxLatencyDuration` at the 30 s default: Kick IVS declares `EXT-X-TARGETDURATION: 6`, so hls.js clamps
  * `liveSyncPosition` to `edge - 6 s`; setting `liveMaxLatencyDuration: 6` caused a perpetual seek-flicker loop.
+ *
+ * macOS uses WKWebView (WebKit) too; use the same conservative non-progressive buffering to avoid MSE stalls/lag.
  */
 export function liveHlsOptions(lowLatency: boolean, p: Platform = platform): Partial<HlsConfig> {
-  if (p === "linux") {
+  if (p === "linux" || p === "macos") {
     return {
       progressive: false,
       // With `progressive: false` and inlined IVS prefetch segments, `levelDetails.edge` sits one full segment ahead
