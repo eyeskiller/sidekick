@@ -2,11 +2,12 @@ import { create } from "zustand";
 import type { Settings } from "@/features/settings/settings";
 import { t } from "@/i18n";
 
-export type Platform = "windows" | "linux" | "other";
+export type Platform = "windows" | "linux" | "macos" | "other";
 
-/** The OS the webview runs on, read from its user agent: WebView2 says "Windows NT", WebKitGTK says "Linux" (and Android also says it, hence the exclusion). */
+/** The OS the webview runs on, read from its user agent: WebView2 says "Windows NT", WebKitGTK says "Linux" (and Android also says it, hence the exclusion), macOS says "Macintosh" / "Mac OS X". */
 export function platformFrom(userAgent: string): Platform {
   if (userAgent.includes("Windows NT")) return "windows";
+  if (userAgent.includes("Macintosh") || userAgent.includes("Mac OS X")) return "macos";
   if (userAgent.includes("Linux") && !userAgent.includes("Android")) return "linux";
   return "other";
 }
@@ -19,19 +20,20 @@ export const platform: Platform = platformFrom(typeof navigator === "undefined" 
  */
 export function secretStoreName(p: Platform = platform): string {
   if (p === "windows") return "Windows Credential Manager";
+  if (p === "macos") return "Keychain";
   if (p === "linux") return t("your system keyring");
   return t("your system's credential store");
 }
 
 /**
- * Whether the in-app kick.com sign-in works here, as the backend answers it (`kick_login_available`): always on Windows, on Linux
+ * Whether the in-app kick.com sign-in works here, as the backend answers it (`kick_login_available`): always on Windows/macOS, on Linux
  * only with an installed browser to run the login in. Off Linux it is true before the answer arrives; on
  * Linux it is false until then, so nothing offers a sign-in that may not work.
  */
 export const useKickLogin = create<{ available: boolean }>(() => ({ available: platform !== "linux" }));
 
 /**
- * How "Sign in" signs in. The kick.com sign-in also captures the website session (follows): on Windows in an app window, on Linux
+ * How "Sign in" signs in. The kick.com sign-in also captures the website session (follows): on Windows/macOS in an app window, on Linux
  * in an installed browser (Kick's bot protection answers 429 inside WebKitGTK). Without it (no browser installed) the OAuth-only
  * browser sign-in is all there is.
  */
@@ -42,6 +44,7 @@ export function defaultSignInVia(available: boolean = useKickLogin.getState().av
 /** The OS as the user's copy should call it, translated like `secretStoreName`. */
 export function osName(p: Platform = platform): string {
   if (p === "windows") return "Windows";
+  if (p === "macos") return "macOS";
   if (p === "linux") return t("Linux");
   return t("the system");
 }

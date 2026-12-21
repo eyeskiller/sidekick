@@ -5,9 +5,10 @@ import { defaultSignInVia, useKickLogin, notificationSoundName, osName, platform
 const CHOICES = ["default", "im", "mail", "reminder", "sms", "off"] as const;
 
 describe("platformFrom", () => {
-  it("tells Windows, Linux and the rest apart by user agent", () => {
+  it("tells Windows, Linux, macOS and the rest apart by user agent", () => {
     expect(platformFrom("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Edg/141.0")).toBe("windows");
     expect(platformFrom("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)")).toBe("linux");
+    expect(platformFrom("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)")).toBe("macos");
     expect(platformFrom("Mozilla/5.0 (Linux; Android 14)")).toBe("other");
   });
 });
@@ -15,9 +16,11 @@ describe("platformFrom", () => {
 describe("platform copy", () => {
   it("names the secret store and the OS", () => {
     expect(secretStoreName("windows")).toBe("Windows Credential Manager");
+    expect(secretStoreName("macos")).toBe("Keychain");
     expect(secretStoreName("linux")).toBe("your system keyring");
     expect(secretStoreName("other")).toBe("your system's credential store");
     expect(osName("windows")).toBe("Windows");
+    expect(osName("macos")).toBe("macOS");
     expect(osName("linux")).toBe("Linux");
     expect(osName("other")).toBe("the system");
   });

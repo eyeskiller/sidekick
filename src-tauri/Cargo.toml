@@ -26,7 +26,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 reqwest = { version = "0.12", features = ["json"] }
 tokio = { version = "1", features = ["net", "io-util", "time", "sync", "macros"] }
-keyring = { version = "3", features = ["windows-native"] }
+keyring = "3"
 sha2 = "0.10"
 rand = "0.8"
 base64 = "0.22"
@@ -45,6 +45,7 @@ image = { version = "0.25", default-features = false, features = ["gif", "webp",
 
 [target.'cfg(target_os = "linux")'.dependencies]
 keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
 # The window settings for graphics acceleration and memory pressure (src/browser.rs); the version wry already uses, so nothing extra is built.
 webkit2gtk = { version = "2.0.2", features = ["v2_34"] }
 # The native video on its own Wayland subsurface under the window, drawn with its own EGL context on a render thread
@@ -71,8 +72,12 @@ libloading = "0.8"
 gtk = "0.18"
 glib = "0.18"
 
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
 # Win32 calls for the fullscreen fix (src/fullscreen_fix.rs); the version tao already uses, so nothing extra is built.
 [target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
 windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_WindowsAndMessaging"] }
 # The same version wry uses, so its WebView2 handles fit (capture.rs).
 webview2-com = "0.39"

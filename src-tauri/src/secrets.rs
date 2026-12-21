@@ -1,6 +1,6 @@
-//! Secrets live in Windows Credential Manager on Windows and in the Secret Service
-//! (GNOME Keyring, KWallet) on Linux, via `keyring`, never on disk in plain text and
-//! never in the WebView.
+//! Secrets live in Windows Credential Manager on Windows, macOS Keychain on macOS,
+//! and in the Secret Service (GNOME Keyring, KWallet) on Linux, via `keyring`,
+//! never on disk in plain text and never in the WebView.
 
 use std::collections::HashMap;
 use std::sync::{LazyLock, RwLock};

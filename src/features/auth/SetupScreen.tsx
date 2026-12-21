@@ -6,7 +6,7 @@ import { CopyField } from "./CopyField";
 import { SideKickLogo } from "@/components/SideKickLogo";
 import { useSession } from "./session";
 import { t } from "@/i18n";
-import { platform, secretStoreName } from "@/lib/platform";
+import { secretStoreName } from "@/lib/platform";
 
 const DEVELOPER_SETTINGS_URL = "https://kick.com/settings/developer";
 const SCOPES = "user:read  channel:read  chat:write";
@@ -24,14 +24,10 @@ export function SetupScreen() {
           <SideKickLogo height={28} className="text-paper" />
           <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em]">{t("Connect your Kick app")}</h1>
           <p className="text-[0.8125rem] text-mist">
-            {platform === "windows"
-              ? t(
-                  "This app talks to Kick through a developer app that you own. It takes about two minutes and you only do it once. Your Client Secret is kept in Windows Credential Manager.",
-                )
-              : t(
-                  "This app talks to Kick through a developer app that you own. It takes about two minutes and you only do it once. Your Client Secret is kept in {store}.",
-                  { store: secretStoreName() },
-                )}
+            {t(
+              "This app talks to Kick through a developer app that you own. It takes about two minutes and you only do it once. Your Client Secret is kept in {store}.",
+              { store: secretStoreName() },
+            )}
           </p>
         </header>
 

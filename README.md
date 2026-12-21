@@ -7,7 +7,7 @@
 ### Kick and Twitch in one desktop app
 
 Streams, chat, clips and recordings from both, side by side.<br>
-Free and open source, for Windows and Linux.
+Free and open source, for Windows, Linux, and macOS.
 
 <a href="#windows"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/windows-dark.svg"><img src="assets/readme/windows-light.svg" alt="Download for Windows" height="46"></picture></a>&nbsp;
 <a href="#linux"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/linux-dark.svg"><img src="assets/readme/linux-light.svg" alt="Download for Linux" height="46"></picture></a>&nbsp;
